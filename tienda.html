@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Enredos by Natt</title>
+    <style>
+        body { background: #FFFDF9; font-family: sans-serif; text-align: center; margin: 0; }
+        .header { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 20px; background: white; border-bottom: 4px solid #F8BBD0; }
+        .logo-header { width: 300px; }
+        .mascota-header { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #F8BBD0; object-fit: cover; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .prod { border: 2px solid #F8BBD0; padding: 15px; border-radius: 15px; background: white; }
+        .btn-wpp { background: #F8BBD0; color: white; padding: 10px; border-radius: 8px; text-decoration: none; display: block; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.jpg" class="logo-header">
+        <img src="hily.jpg" class="mascota-header">
+    </div>
+    <div id="catalogo" class="grid"></div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        const db = getFirestore(initializeApp({ apiKey: "AIzaSyDzkpKfdJeiy9VbALgAkoBICJ4n_P3wih8", authDomain: "tienda-enredos-natt.firebaseapp.com", projectId: "tienda-enredos-natt", storageBucket: "tienda-enredos-natt.firebasestorage.app", messagingSenderId: "61328943385", appId: "1:61328943385:web:8bc9620e9dfc1ba568bd88", measurementId: "G-HSWDJJRN09" }));
+        onSnapshot(collection(db, "productos"), (snap) => {
+            const cat = document.getElementById('catalogo'); cat.innerHTML = "";
+            snap.forEach(d => {
+                const p = d.data();
+                cat.innerHTML += `<div class="prod"><img src="${p.imagenBase64}" width="150" style="border-radius:10px;"><p><b>${p.nombre}</b><br>$${p.precio}</p>
+                <a href="https://wa.me/573246571776?text=Hola, quiero comprar ${p.nombre}" class="btn-wpp" target="_blank">Comprar por WhatsApp</a></div>`;
+            });
+        });
+    </script>
+</body>
+</html>

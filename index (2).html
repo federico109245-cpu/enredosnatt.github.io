@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso - Enredos by Natt</title>
+    <style>
+        body { background-color: #FFFDF9; font-family: sans-serif; margin: 0; text-align: center; }
+        .header { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 20px; background: white; border-bottom: 4px solid #F8BBD0; }
+        .logo-header { width: 300px; }
+        .mascota-header { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #F8BBD0; object-fit: cover; }
+        .login-container { display: flex; justify-content: center; margin-top: 50px; }
+        .login-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 300px; border: 2px solid #F8BBD0; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #F8BBD0; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #F8BBD0; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.jpg" class="logo-header">
+        <img src="hily.jpg" class="mascota-header">
+    </div>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Bienvenid@</h2>
+            <input type="email" id="email" placeholder="Correo electrónico">
+            <input type="password" id="pass" placeholder="Contraseña">
+            <button type="button" id="btn-entrar">Entrar</button>
+            <button type="button" id="btn-registro" style="background:#ddd">Registrarse (Clientes)</button>
+        </div>
+    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        const config = { apiKey: "AIzaSyDzkpKfdJeiy9VbALgAkoBICJ4n_P3wih8", authDomain: "tienda-enredos-natt.firebaseapp.com", projectId: "tienda-enredos-natt", storageBucket: "tienda-enredos-natt.firebasestorage.app", messagingSenderId: "61328943385", appId: "1:61328943385:web:8bc9620e9dfc1ba568bd88", measurementId: "G-HSWDJJRN09" };
+        const auth = getAuth(initializeApp(config));
+        
+        document.getElementById('btn-entrar').addEventListener('click', async () => {
+            const e = document.getElementById('email').value.trim().toLowerCase();
+            const p = document.getElementById('pass').value;
+            try {
+                await signInWithEmailAndPassword(auth, e, p);
+                window.location.href = (e === "enredosnatt@gmail.com") ? "admin.html" : "tienda.html";
+            } catch(err) { alert(err.message); }
+        });
+        
+        document.getElementById('btn-registro').addEventListener('click', async () => {
+            const e = document.getElementById('email').value.trim().toLowerCase();
+            const p = document.getElementById('pass').value;
+            try { await createUserWithEmailAndPassword(auth, e, p); alert("¡Cuenta creada!"); } catch(err) { alert(err.message); }
+        });
+    </script>
+</body>
+</html>
